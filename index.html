@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portofolio | Cahyo Ropiyanto</title>
+
+  <!-- Bootstrap 5, Bootstrap Icons, Google Fonts -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Preloader -->
+  <div id="preloader">
+    <div class="loader-ring"></div>
+    <div class="loader-text">Memuat<span>...</span></div>
+  </div>
+
+  <!-- Efek: progress scroll, cahaya kursor, partikel latar -->
+  <div id="scroll-progress"></div>
+  <div id="cursor-glow"></div>
+  <canvas id="partikel"></canvas>
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+
+  <!-- ================= NAVBAR ================= -->
+  <nav class="navbar navbar-expand-lg fixed-top" id="navbar">
+    <div class="container">
+      <a class="navbar-brand logo" href="#beranda">&lt;Nama<span>Cahyo Ropiyanto</span>/&gt;</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNav" aria-label="Menu">
+        <i class="bi bi-list"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="menuNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="#beranda">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link" href="#tentang">Tentang Saya</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skill">Kemampuan</a></li>
+          <li class="nav-item"><a class="nav-link" href="#proyek">Proyek</a></li>
+          <li class="nav-item"><a class="nav-link" href="#kontak">Kontak</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ================= BERANDA ================= -->
+    <section id="beranda" class="hero">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7 order-2 order-lg-1">
+            <span class="sapaan reveal"><i class="bi bi-stars"></i> Selamat datang di portofolio saya</span>
+            <h1 class="hero-judul reveal" style="--d:.1s">
+              Halo, saya <span class="gradasi">Cahyo Ropiyanto</span>
+            </h1>
+            <h2 class="hero-sub reveal" style="--d:.2s">
+              Saya seorang <span id="teks-mengetik"></span><span class="kursor">|</span>
+            </h2>
+            <p class="hero-deskripsi reveal" style="--d:.3s">
+              saya seorang mahasiswa yang sedang menempuh pendidikan di Universitas Pamulang (kampus serang), jurusan Sistem Informasi. Saya memiliki minat yang besar dalam pengembangan web dan desain antarmuka pengguna. Saya bersemangat untuk terus belajar dan mengembangkan keterampilan saya di bidang ini.
+            </p>
+            <div class="d-flex flex-wrap gap-3 reveal" style="--d:.4s">
+              <a href="#proyek" class="btn btn-hijau btn-lg">Lihat Proyek <i class="bi bi-arrow-right ms-1"></i></a>
+              <a href="#kontak" class="btn btn-garis btn-lg">Hubungi Saya</a>
+            </div>
+            <div class="sosmed reveal" style="--d:.5s">
+              <a href="https://github.com/cyojak" aria-label="GitHub"><i class="bi bi-github"></i></a>
+              <a href="https://www.linkedin.com/in/cahyo-ropiyanto-a03b38283" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+              <a href="https://www.instagram.com/co_choooooo?cnvx=ZGI2ZmtoaGVhNTc%3D&utm_source=qr" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            </div>
+          </div>
+
+          <!-- ====== TEMPAT FOTO ======
+               Taruh foto di folder yang sama dengan index.html, beri nama "foto.jpg"
+               (atau ganti src di bawah). Jika belum ada, tampil gambar pengganti. -->
+          <div class="col-lg-5 order-1 order-lg-2 text-center">
+            <div class="foto-wrap reveal-zoom">
+              <div class="foto-cincin"></div>
+              <div class="foto-cincin foto-cincin-2"></div>
+              <img id="foto-profil" src="img/poto 1.jpeg" alt="Foto profil">
+              <span class="chip chip-1"><i class="bi bi-code-slash"></i> Developer</span>
+              <span class="chip chip-2"><i class="bi bi-palette"></i> Desain</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a href="#tentang" class="scroll-turun" aria-label="Gulir ke bawah"><i class="bi bi-chevron-double-down"></i></a>
+    </section>
+
+    <!-- ================= TENTANG SAYA ================= -->
+    <section id="tentang">
+      <div class="container">
+        <div class="judul-wrap reveal">
+          <span class="label-section"></span>
+          <h2 class="judul-section">Tentang <span class="gradasi">Saya</span></h2>
+        </div>
+        <div class="row g-5 align-items-center">
+          <div class="col-md-5 col-lg-4 reveal-kiri">
+            <div class="foto-kartu tilt">
+              <!-- Foto kedua (opsional) -->
+              <img id="foto-tentang" src="img/poto 2.jpeg" alt="Foto tentang saya">
+              <div class="badge-pengalaman"><strong data-hitung="2">0</strong><small>Tahun<br>Belajar</small></div>
+            </div>
+          </div>
+          <div class="col-md-7 col-lg-8 reveal-kanan">
+            <h3 class="h3 mb-3">Mahasiswa Berkerja</h3>
+            <p class="teks-redup">Halo, saya Cahyo Ropiyanto—mahasiswa Sistem Informasi di Universitas Pamulang (Kampus Serang) 
+                                  dengan fokus pada pengembangan web untuk efisiensi proses bisnis.Selain mempelajari analisis sistem 
+                                  dan basis data di kampus, saya aktif membangun proyek coding mandiri dengan praktik kode yang konsisten 
+                                  serta terbiasa menggunakan Git dan GitHub. Saya terbiasa menerjemahkan kebutuhan bisnis dan pengguna 
+                                  ke dalam desain web yang terstruktur serta responsif di berbagai perangkat.</p>
+            <p class="teks-redup">Saat ini saya terbuka untuk peluang magang atau posisi junior sebagai Front-End Web Developer maupun System 
+                                  Analyst untuk berkontribusi dalam membangun solusi digital yang berdampak.</p>
+
+            <div class="row g-3 my-4">
+              <div class="col-sm-6"><div class="info-item"><i class="bi bi-person"></i><div><small>Nama</small><span>Cahyo Ropiyanto</span></div></div></div>
+              <div class="col-sm-6"><div class="info-item"><i class="bi bi-envelope"></i><div><small>Email</small><span>c4hyo.0408@gmail.com</span></div></div></div>
+              <div class="col-sm-6"><div class="info-item"><i class="bi bi-geo-alt"></i><div><small>Domisili</small><span>Kabupaten Serang, Indonesia</span></div></div></div>
+              <div class="col-sm-6"><div class="info-item"><i class="bi bi-mortarboard"></i><div><small>Pendidikan</small><span>Universitas Pamulang</span></div></div></div>
+            </div>
+
+            <div class="row g-3 statistik">
+              <div class="col-4"><div class="stat"><strong data-hitung="10" data-plus="1">0</strong><small>Proyek</small></div></div>
+              <div class="col-4"><div class="stat"><strong data-hitung="5" data-plus="1">0</strong><small>Sertifikat</small></div></div>
+              <div class="col-4"><div class="stat"><strong data-hitung="100" data-persen="1">0</strong><small>Semangat</small></div></div>
+            </div>
+
+            <a href="/img/CV_Cahyo_Ropiyanto.pdf" class="btn btn-hijau mt-4"><i class="bi bi-download me-1"></i> Unduh CV</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= KEMAMPUAN ================= -->
+    <section id="skill">
+      <div class="container">
+        <div class="judul-wrap reveal">
+          <span class="label-section"></span>
+          <h2 class="judul-section">Keahlian <span class="gradasi">Saya</span></h2>
+        </div>
+        <div class="row g-5">
+          <div class="col-lg-6 reveal-kiri">
+            <h3 class="sub-judul">Keahlian Teknis</h3>
+            <div id="daftar-skill"></div>
+          </div>
+          <div class="col-lg-6 reveal-kanan">
+            <h3 class="sub-judul">Alat &amp; Teknologi</h3>
+            <div id="daftar-tools" class="row g-3"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROYEK ================= -->
+    <section id="proyek">
+      <div class="container">
+        <div class="judul-wrap reveal">
+          <span class="label-section"></span>
+          <h2 class="judul-section">Karya <span class="gradasi">Saya</span></h2>
+        </div>
+        <div id="filter-proyek" class="filter-wrap reveal"></div>
+        <div class="row g-4" id="daftar-proyek"></div>
+      </div>
+    </section>
+
+    <!-- ================= KONTAK ================= -->
+    <section id="kontak">
+      <div class="container">
+        <div class="judul-wrap reveal">
+          <span class="label-section"></span>
+          <h2 class="judul-section">Mari <span class="gradasi">Terhubung</span></h2>
+        </div>
+        <div class="row g-5">
+          <div class="col-lg-5 reveal-kiri">
+            <p class="teks-redup mb-4">Tertarik bekerja sama atau sekadar ingin menyapa? Hubungi saya lewat salah satu cara berikut.</p>
+            <a href="mailto:c4hyo.0408@gmail.com" class="kontak-item">
+              <div class="ikon"><i class="bi bi-envelope"></i></div>
+              <div><small>Email</small><span>c4hyo.0408@gmail.com</span></div>
+            </a>
+            <a href="https://wa.me/6281511398305" target="_blank" class="kontak-item">
+              <div class="ikon"><i class="bi bi-whatsapp"></i></div>
+              <div><small>WhatsApp</small><span>+62 815-1139-8305</span></div>
+            </a>
+            <div class="kontak-item">
+              <div class="ikon"><i class="bi bi-geo-alt"></i></div>
+              <div><small>Lokasi</small><span>Kabupaten Serang, Indonesia</span></div>
+            </div>
+          </div>
+
+          <div class="col-lg-7 reveal-kanan">
+            <form id="form-kontak" class="form-kaca" novalidate>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <div class="form-floating">
+                    <input type="text" class="form-control" id="nama" placeholder="Nama" required>
+                    <label for="nama">Nama</label>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-floating">
+                    <input type="email" class="form-control" id="email" placeholder="Email" required>
+                    <label for="email">Email</label>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <div class="form-floating">
+                    <textarea class="form-control" id="pesan" placeholder="Pesan" style="height:150px" required></textarea>
+                    <label for="pesan">Pesan</label>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn btn-hijau btn-lg w-100"><i class="bi bi-send me-1"></i> Kirim Pesan</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container text-center">
+      <p class="mb-1 logo">&lt;Nama<span>Cahyo Ropiyanto</span>/&gt;</p>
+      <small>&copy; <span id="tahun"></span>Portofolio Cahyo Ropiyanto.</small>
+    </div>
+  </footer>
+
+  <button id="ke-atas" aria-label="Kembali ke atas"><i class="bi bi-arrow-up"></i></button>
+
+  <!-- Toast notifikasi -->
+  <div class="toast-container position-fixed bottom-0 start-0 p-3">
+    <div id="toast" class="toast toast-hijau" role="alert">
+      <div class="toast-body" id="toast-isi"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
